@@ -1284,10 +1284,10 @@ function c_aim(x,y,w,h,Lp,Rp,lab){var s='<g filter="url(#sh)">'+R(x,y,w/2,h,c_pc
  s+=T(x+w/4,y+h/2+6,Lp==='?'?(lab?lab[0]:'?'):Lp,{b:1,s:18,f:'#fff'})+T(x+3*w/4,y+h/2+6,Rp==='?'?(lab?lab[1]:'?'):Rp,{b:1,s:18,f:'#fff'});return s}
 function c_bous(x,y,r,ang){var a=ang*Math.PI/180,dx=Math.sin(a),dy=-Math.cos(a),s=C(x,y,r,'var(--bg)',ENC,2.5);
  s+=PA('M'+(x+dx*(r-6))+' '+(y+dy*(r-6))+'L'+(x-dy*6)+' '+(y+dx*6)+'L'+(x+dy*6)+' '+(y-dx*6)+'Z','none',1,ROUGE)+PA('M'+(x-dx*(r-6))+' '+(y-dy*(r-6))+'L'+(x-dy*6)+' '+(y+dx*6)+'L'+(x+dy*6)+' '+(y-dx*6)+'Z','none',1,EAU);return s+C(x,y,3,ENC)}
-var c_T1={ex:{f:'S',a:'S',t:'Aimants (AB) et aimant fixe'},bin:{t:'La Terre (MP) et boussole'},seul:{f:'S',a:'N',t:'Aimants (AB) et aimant fixe'}};
+var c_T1={ex:{f:'S',a:'S',t:'Aimants (AB) et aimant fixe'},bin:{t:'La Terre (MP) et boussole'}};
 function c_pol(p){return p==='N'?'nord (N)':'sud (S)'}
 act({id:'t2ac7t1',ch:7,page:6,title:'Tâche 1 · Polarité d’un aimant et de la Terre',desc:'Deux pôles de même nature se repoussent, deux pôles de nature différente s’attirent : on en déduit les pôles inconnus.',
-in:[{k:'sit',l:'Situation',t:'sel',o:[['ex','Exemple : aimants (AB) et un aimant fixe'],['bin','Binôme : la Terre (MP) et une boussole'],['seul','Seul : aimants (AB) et un aimant fixe']],val:'ex'},{k:'d',l:'Distance entre les aimants',min:20,max:160,val:80,step:10,u:'px'},{k:'f',l:'Retourner l’aimant (AB)',t:'tog'},{k:'c',l:'Masquer la réponse',t:'tog'}],
+in:[{k:'sit',l:'Situation',t:'sel',o:[['ex','Exemple : aimants (AB) et un aimant fixe'],['bin','Binôme : la Terre (MP) et une boussole']],val:'ex'},{k:'d',l:'Distance entre les aimants',min:20,max:160,val:80,step:10,u:'px',vis:function(V){return V.sit!=='bin'}},{k:'f',l:'Retourner l’aimant (AB)',t:'tog',vis:function(V){return V.sit!=='bin'}},{k:'c',l:'Masquer la réponse',t:'tog'}],
 mat:['Deux aimants droits','Boussole'],
 pre:'Un aimant attire les objets en fer, nickel ou cobalt. Il a deux pôles : nord (N) et sud (S). Deux pôles de même nature se repoussent, de nature différente s’attirent.',
 ex:['Préciser s’il s’agit de répulsion ou d’attraction.','Identifier la nature du pôle A.','Identifier la nature du pôle B : c’est l’autre pôle de l’aimant (AB).'],
@@ -1873,6 +1873,7 @@ function goHome(){stop();cur='';curId=null;nav();['quiz','proj','athead','prnav'
 function ficheHTML(a){function ph(t,x){return '<div class="ph"><b>'+t+'</b><span>'+x+'</span></div>'}
  return ph('Je me prépare',esc(a.pre))+ph('J’étudie l’exemple · la méthode',a.ex.map(function(e,i){return (i+1)+'. '+esc(e)}).join('<br>'))+ph('Je m’entraîne en binôme',esc(a.bin))+ph('Je m’entraîne seul',esc(a.seul))}
 function retHTML(a){return '<ul>'+a.ret.map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ul>'}
+function applyVis(){(A.in||[]).forEach(function(i){if(!i.vis)return;var e=i.t==='tog'?document.querySelector('[data-tog="'+i.k+'"]'):$('in_'+i.k);if(e&&i.t!=='tog')e=e.parentNode;if(e)e.style.display=i.vis(V)?'':'none'})}
 function open(a){stop();document.documentElement.classList.add('insim');curId=a.id;$('quiz').style.display='none';$('proj').style.display='';subnav();hash(a.id);mvUi();exoUi(a);
  A=a;pause=false;speed=1;V={};
  (a.in||[]).forEach(function(i){V[i.k]=i.t==='tog'?!!i.val:i.t==='sel'?String(i.val!=null?i.val:i.o[0][0]):i.val});
@@ -1888,7 +1889,7 @@ function open(a){stop();document.documentElement.classList.add('insim');curId=a.
  $('pchkl').innerHTML=(a.chk||a.ex||[]).map(function(x){return '<label><input type="checkbox"><span>'+esc(x)+'</span></label>'}).join('');$('pchk').open=false;chkUi();
  $('fiche').innerHTML=a.exo?exoHTML(a):ficheHTML(a);$('retiens').innerHTML=a.exo?'':retHTML(a);if(a.exo)xStep('init');
  $('sol').style.display='none';$('sol').textContent=a.rep||'';$('bsol').textContent='Voir les corrigés (binôme et seul)';
- reset();if(!raf)raf=requestAnimationFrame(frame)}
+ applyVis();reset();if(!raf)raf=requestAnimationFrame(frame)}
 function exoUi(a){var x=!!a.exo,cs=document.querySelectorAll('.c-ret'),i;for(i=0;i<cs.length;i++)cs[i].style.display=x?'none':'';
  $('pchk').style.display=x?'none':'';$('bsol').style.display=x?'none':'';$('sol').style.display='none';$('fichet').textContent=x?(a.set==='cons'?'Résolution pas à pas':'À toi de jouer'):'Déroulement de la séance';
  $('pdesc').style.fontWeight=x?'600':'';$('pdesc').style.whiteSpace=x?'pre-line':''}
@@ -1961,7 +1962,7 @@ function exportFile(c){var box=buildPrint(c),css=document.querySelector('style')
  var html='<!DOCTYPE html><html lang="fr" data-theme="light"><head><meta charset="utf-8"><title>'+esc(CHn(c).title)+' – Physique-Chimie 2AC</title><style>'+css+'#printarea{display:block!important;max-width:190mm;margin:0 auto;padding:10mm;color:#111}body{background:#fff!important}</style></head><body><div id="printarea">'+box.innerHTML+'</div><script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>';
  box.innerHTML='';
  var blob=new Blob([html],{type:'text/html'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='PC2AC_'+lab(c).replace(/[^A-Za-z0-9]+/g,'_')+'.html';document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u)},1000)}
-document.addEventListener('input',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-k');if(!k||!A)return;V[k]=e.target.type==='range'?+e.target.value:e.target.value;var v=$('iv_'+k);if(v)v.textContent=e.target.value.replace('.',',');if(A.change)A.change(S,V,k);draw()});
+document.addEventListener('input',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-k');if(!k||!A)return;V[k]=e.target.type==='range'?+e.target.value:e.target.value;var v=$('iv_'+k);if(v)v.textContent=e.target.value.replace('.',',');if(A.change)A.change(S,V,k);applyVis();draw()});
 document.addEventListener('change',function(e){if(e.target.id==='bspeed')speed=+e.target.value;if(e.target.closest&&e.target.closest('#pchkl'))chkUi()});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!e.target.closest('.srch'))$('qres').style.display='none';if(!b)return;var k;
  if(b.dataset.at)openAt(b.dataset.at);else if(b.dataset.per){openAt(GR[+b.dataset.per][3]);window.scrollTo(0,0)}else if(b.dataset.hat){openAt(b.dataset.hat);window.scrollTo(0,0)}
