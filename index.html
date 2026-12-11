@@ -19,7 +19,7 @@ select{padding:7px 8px}
 .ctl input[type=range]{width:100%}
 .cap{font-size:13px;color:var(--ts);margin:14px 0 2px}
 svg{display:block;width:100%;max-width:100%;height:auto}
-svg text.ts{fill:var(--ts);font-size:calc(12px*var(--ts,1))}
+svg text.ts{fill:var(--ts);font-size:calc(12px*var(--fs,1))}
 .mt{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0 10px}
 .m{background:var(--bn);border-radius:8px;padding:10px 12px}
 .m span{font-size:12px;color:var(--ts);display:block}
@@ -174,8 +174,8 @@ html,body{background:#fff!important}
 .qbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 24px}
 #sim{border-radius:12px;border:1px solid var(--bs);background-color:var(--bn);background-image:radial-gradient(rgba(130,128,118,.22) 1px,transparent 1.2px),linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%);background-size:20px 20px,100% 100%;box-shadow:inset 0 1px 6px rgba(0,0,0,.06)}
 svg text{font-family:inherit;paint-order:stroke;}
-svg text{fill:var(--tp);font-size:calc(13px*var(--ts,1))}
-svg text.ts{fill:var(--ts);font-size:calc(12px*var(--ts,1))}
+svg text{fill:var(--tp);font-size:calc(13px*var(--fs,1))}
+svg text.ts{fill:var(--ts);font-size:calc(12px*var(--fs,1))}
 .fiche h4{margin:10px 0 2px;font-size:13px;color:var(--ta)}
 .fiche p,.fiche ul{margin:0;font-size:14px}.fiche ul{padding-left:18px}
 .ph{border-left:3px solid var(--ta);padding:4px 10px;margin:8px 0;background:var(--bn);border-radius:0 8px 8px 0}
@@ -275,7 +275,7 @@ svg text:not([style*="fill:#"]){stroke:var(--bg);stroke-width:3px;stroke-linejoi
 .hcard h3{padding-right:28px}.hcard .hp{display:block;margin-top:8px}.hcard .hp small{display:block;margin-top:4px;color:var(--ts);font-weight:400}
 
 /* ===/PRO-CSS=== */
-html.tab{--ts:1.22}
+html{--fs:1.06}html.tab{--fs:1.22}
 #proj.xo .pl,#proj.xo #pregc{display:none!important}#proj.xo .pgrid{display:block;max-width:900px;margin:0 auto}#proj.xo .pr{position:static;max-height:none;overflow:visible}
 #proj.xo #pdesc{font-size:clamp(21px,2.1vw,30px);line-height:1.5;color:var(--tp);font-weight:600;max-width:900px;margin:18px auto 10px}
 #proj.xo .c-fiche{font-size:clamp(17px,1.5vw,21px);padding:22px 26px}
@@ -386,7 +386,7 @@ function habille(s){
  return SVGDEFS+s}
 
 function fr(x,d){return Number(x).toFixed(d==null?0:d).replace('.',',')}
-function T(x,y,t,o){o=o||{};return '<text x="'+x+'" y="'+y+'" text-anchor="'+(o.a||'middle')+'"'+(o.c?' class="'+o.c+'"':'')+' style="'+(o.s?'font-size:calc('+o.s+'px*var(--ts,1));':'')+(o.f?'fill:'+o.f+';':'')+(o.b?'font-weight:700;':'')+'">'+t+'</text>'}
+function T(x,y,t,o){o=o||{};return '<text x="'+x+'" y="'+y+'" text-anchor="'+(o.a||'middle')+'"'+(o.c?' class="'+o.c+'"':'')+' style="'+(o.s?'font-size:calc('+o.s+'px*var(--fs,1));':'')+(o.f?'fill:'+o.f+';':'')+(o.b?'font-weight:700;':'')+'">'+t+'</text>'}
 function R(x,y,w,h,f,s,r,sw){return '<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(0,h)+'" rx="'+(r||0)+'" style="fill:'+(f||'none')+';stroke:'+(s||'none')+';stroke-width:'+(sw||1.5)+'"/>'}
 function C(x,y,r,f,s,sw){return '<circle cx="'+x+'" cy="'+y+'" r="'+Math.max(0,r)+'" style="fill:'+(f||'none')+';stroke:'+(s||'none')+';stroke-width:'+(sw||1.5)+'"/>'}
 function L(x1,y1,x2,y2,s,w,dash){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" style="stroke:'+(s||'var(--tp)')+';stroke-width:'+(w||2)+';stroke-linecap:round'+(dash?';stroke-dasharray:'+dash:'')+'"/>'}
@@ -641,12 +641,12 @@ draw:function(S,V,t){var z=+V.z,E=a_EL[z],e=+V.e,N=E[2]-z,s=a_DEFS+a_atome(150,1
  if(e>=1)s+=R(470,y0-z*k,50,z*k,'url(#ag_pro)',ENC,3,1.5)+T(495,y0-z*k-6,a_qe(z),{b:1});
  if(e>=3)s+=R(560,y0,50,z*k,'url(#ag_ele)',ENC,3,1.5)+T(585,y0+z*k+16,a_qe(-z),{b:1});
  return{svg:s,m:[['Numéro atomique Z',String(z)],['Q(noyau)',e>=1?a_qe(z):'?'],['Q(électrons)',e>=3?a_qe(-z):'?'],['Q(atome)',e>=2?'0':'?']],st:e>=3?['Q(noyau) = '+a_qe(z)+' et Q(électrons) = '+a_qe(-z)+' : l’atome est neutre.','ok']:['Étape '+e+' sur 3.','info']}}});
-function a_ptab(x,y,z){var cw=52,ch=46,x0=x+36,y0=y+24,s=T(x0+cw*4,y+10,'Groupe',{c:'ts'}),g,p,i;
- for(g=1;g<=8;g++)s+=T(x0+(g-.5)*cw,y+22,g,{c:'ts',s:11});
+function a_ptab(x,y,z){var cw=52,ch=46,x0=x+36,y0=y+24,s=T(x0+cw*4,y+5,'Groupe',{c:'ts'}),g,p,i;
+ for(g=1;g<=8;g++)s+=T(x0+(g-.5)*cw,y+23,g,{c:'ts',s:11});
  for(p=1;p<=3;p++)s+=T(x+16,y0+(p-.5)*ch+4,p,{c:'ts',s:11});
  s+=T(x+6,y0-4,'',{c:'ts'});
  for(i=1;i<=18;i++){var ps=a_pos(i),cx=x0+(ps[0]-1)*cw,cy=y0+(ps[1]-1)*ch,on=i===z;
-  s+=R(cx+1,cy+1,cw-2,ch-2,on?'var(--ba)':'var(--bn)',on?'var(--ta)':GRIS,6,on?3:1)+T(cx+6,cy+13,i,{a:'start',c:'ts',s:10})+T(cx+cw/2,cy+30,a_EL[i][1],{b:1,s:17})}
+  s+=R(cx+1,cy+1,cw-2,ch-2,on?'var(--ba)':'var(--bn)',on?'var(--ta)':GRIS,6,on?3:1)+T(cx+5,cy+12,i,{a:'start',c:'ts',s:10})+T(cx+cw/2,cy+36,a_EL[i][1],{b:1,s:17})}
  return s+T(x+4,y+10,'Période',{a:'start',c:'ts',s:10})}
 act({id:'t2ac2t3',ch:2,page:27,title:'Tâche 3 · Informations données par le tableau périodique',desc:'La position (groupe, période) donne l’élément : on en déduit son nom, son symbole, Z, et le nombre de ses particules.',
 in:[{k:'g',l:'Groupe',min:1,max:8,val:6,step:1},{k:'p',l:'Période',min:1,max:3,val:2,step:1},{k:'c',l:'Masquer la réponse',t:'tog'}],
@@ -1361,7 +1361,7 @@ function c_app(S,V,t,kind){var k=!!V.k,s='',p=S.p||0,on,i,a,fx,fy;
    +C(545,170,38,'var(--bn)',ENC,2.5)+T(545,252,'Moteur du démarreur',{c:'ts'});
   for(i=0;i<3;i++){a=S.rot*Math.PI/180+i*Math.PI/3;s+=L(545+30*Math.cos(a),170+30*Math.sin(a),545-30*Math.cos(a),170-30*Math.sin(a),ENC,3)}
   s+=fil('M407 147H515M407 193H515')+(cl?courant([[407,147],[515,147],[515,193],[407,193]],t,1):'')+c_loop([[150,215],[150,265],[30,265],[30,330],[310,330],[310,265],[230,265],[230,215]],t,on,pile(50,265)+inter(110,265,k))
-   +T(110,248,'Clé de contact',{c:'ts'})}
+   +T(138,248,'Clé de contact',{c:'ts'})}
  else if(kind==='mot'){on=k;
   s+='<g>'+R(180,80,35,160,ROUGE,ENC,3,2)+R(215,80,35,160,EAU,ENC,3,2)+R(430,80,35,160,ROUGE,ENC,3,2)+R(465,80,35,160,EAU,ENC,3,2)+'</g>'
    +T(197,168,'N',{b:1,f:'#fff',s:18})+T(232,168,'S',{b:1,f:'#fff',s:18})+T(447,168,'N',{b:1,f:'#fff',s:18})+T(482,168,'S',{b:1,f:'#fff',s:18})+T(215,70,'Aimant fixe',{c:'ts'})+T(465,70,'Aimant fixe',{c:'ts'});
@@ -1708,7 +1708,7 @@ ret:['Une force est caractérisée par sa ligne d’action, son sens et son inte
 draw:function(S,V,t){var F=+V.F,m=V.c,s='',d,len=F*9,sc,ligne,sens,ox=0;
  if(V.x==='v'){d=d_dyn(200,26,F,1);s+=d.s+R(174,d.y,52,74,'url(#gMetal)',ENC,5,2)+T(200,d.y+42,'cylindre',{s:12})+L(200,10,200,350,GRIS,1.2,'6 5')+T(206,350,'ligne d’action',{a:'start',c:'ts',s:11});
   if(F>0)s+=d_arr(262,d.y,262,d.y-len,ROUGE,4)+d_lab(272,d.y-len-6,'F',ROUGE,'start');ligne='la verticale';sens='vers le haut'}
- else if(V.x==='p'){d=d_dyn(120,26,F,1);var ye=d.y;s+=d.s+L(120,ye,120,288,ENC,2)+PA('M120 288A18 18 0 0 0 138 306','none',2)+L(138,306,420,306,ENC,2)+C(138,288,18,'var(--bn)',ENC,2.5)+C(138,288,3,ENC)+R(420,276,80,60,'url(#gMetal)',ENC,5,2)+T(460,311,'objet',{s:12})+L(110,306,520,306,GRIS,1.2,'6 5')+T(520,300,'ligne d’action',{a:'end',c:'ts',s:11});
+ else if(V.x==='p'){d=d_dyn(120,26,F,1);var ye=d.y;s+=d.s+L(120,ye,120,288,ENC,2)+PA('M120 288A18 18 0 0 0 138 306','none',2)+L(138,306,420,306,ENC,2)+C(138,288,18,'var(--bn)',ENC,2.5)+C(138,288,3,ENC)+R(420,276,80,60,'url(#gMetal)',ENC,5,2)+T(460,311,'objet',{s:12})+L(110,306,520,306,GRIS,1.2,'6 5')+T(520,266,'ligne d’action',{a:'end',c:'ts',s:11});
   if(F>0)s+=d_arr(415,320,415-len,320,ROUGE,4)+d_lab(415-len/2,340,'F',ROUGE);ligne='l’horizontale (droite du fil)';sens='vers la poulie (vers la gauche)'}
  else{d=d_dyn(250,330,F,-1);var by=60;s+=d.s+L(250,d.y,250,by+34,ENC,2)+'<ellipse cx="250" cy="'+by+'" rx="32" ry="40" style="fill:'+ROUGE+';stroke:var(--tp);stroke-width:2"/>'+T(250,by+4,'ballon',{s:12,f:'#fff'})+L(250,10,250,350,GRIS,1.2,'6 5')+T(256,20,'ligne d’action',{a:'start',c:'ts',s:11});
   if(F>0)s+=d_arr(310,by+30,310,by+30+len,ROUGE,4)+d_lab(320,by+36+len,'F',ROUGE,'start');ligne='la verticale';sens='vers le bas'}
