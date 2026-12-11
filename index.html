@@ -518,7 +518,7 @@ ex:['Entourer une molécule sur la représentation.','Identifier les atomes qui 
 bin:'Échantillon de gaz méthane puis de dioxyde de carbone : entourer une molécule, identifier les atomes et décrire la composition.',seul:'Même démarche pour le chlorure d’hydrogène (voir Consolidation) et pour l’ammoniac NH₃.',
 rep:'Binôme : le méthane est constitué de molécules dont chacune est composée d’un atome de carbone lié à quatre atomes d’hydrogène ; le dioxyde de carbone est constitué de molécules dont chacune est composée d’un atome de carbone lié à deux atomes d’oxygène.\nSeul : le chlorure d’hydrogène est constitué de molécules dont chacune est composée d’un atome d’hydrogène lié à un atome de chlore (schémas reconstitués).',
 ret:['Une molécule est une particule formée de deux atomes ou plus liés entre eux.','Les atomes sont modélisés par des boules de couleurs différentes ; l’ensemble forme le modèle moléculaire.'],
-draw:function(S,V,t){var M=a_M[V.x],m=V.c,syms=a_syms(V.x),s=a_DEFS+T(185,32,'Échantillon · modèle moléculaire',{c:'ts'})+a_ech(20,42,330,246,a_rep(V.x,6),t,{ent:V.e,lab:V.l})+a_leg(20,318,syms,110),y=70;
+draw:function(S,V,t){var M=a_M[V.x],m=V.c,syms=a_syms(V.x),s=a_DEFS+T(185,32,'Échantillon · modèle moléculaire',{c:'ts'})+a_ech(20,42,330,246,a_rep(V.x,6),t,{ent:V.e,lab:V.l})+a_leg(20,318,syms,135),y=70;
  s+=T(372,y,'1. Entourer une molécule',{a:'start',b:1})+a_para(372,y+22,V.e?'Une molécule est un groupe d’atomes liés entre eux.':'Activez « Entourer une molécule ».',44,18,{c:'ts'});
  s+=T(372,150,'2. Atomes de chaque molécule',{a:'start',b:1});
  M.c.forEach(function(c,i){s+=T(372,172+i*22,m?'• ?':'• '+a_atn(c[1],c[0])+' ('+c[0]+')',{a:'start',c:'ts'})});
@@ -1499,7 +1499,7 @@ rep:'Exemple : f = 50 Hz ; Umax = 6 V ; Ue ≈ 4,25 V.\nBinôme et Seul : appliq
 ret:['La fréquence est le nombre de périodes par seconde : f = n / t.','Ue = Umax / 1,41 : c’est la valeur lue au voltmètre en mode AC.'],
 draw:function(S,V){var um=+V.um,f=+V.f,Sv=+V.S,SM=+V.SM,n=Math.floor(10*SM*f/1000+1e-9),m=V.c,s,tt=n/f,out=um/Sv>4,dw=50,dh=37,xe,ue=um/1.41;
  s=c_scope(40,36,500,296,function(tm){return um*Math.sin(2*Math.PI*f*tm/1000)},Sv,SM);
- if(V.g){s+=L(40,184-um/Sv*dh,540,184-um/Sv*dh,ORANGE,1.5,'6 4')+T(46,176-um/Sv*dh,'Umax',{a:'start',f:ORANGE,b:1,s:12});
+ if(V.g){s+=L(40,184-um/Sv*dh,540,184-um/Sv*dh,ORANGE,1.5,'6 4')+T(46,Math.max(16,176-um/Sv*dh),'Umax',{a:'start',f:ORANGE,b:1,s:12});
   if(n>0){xe=40+dw*(n*1000/f)/SM;s+=L(40,28,40,332,'#fff',1.2,'4 4')+L(xe,28,xe,332,'#fff',1.2,'4 4')+k3a(40,24,xe,24,'var(--tp)',2)+T((40+xe)/2,15,n+' période'+(n>1?'s':''),{b:1,s:12})}}
  s+=T(560,60,'S = '+Sv+' V/div',{a:'start',s:12})+T(560,80,'SM = '+SM+' ms/div',{a:'start',s:12});
  return{svg:s,m:[['Périodes affichées (n)',n>0?String(n):'—'],['Durée de n périodes (t)',n>0?fr(tt,3)+' s':'—'],['Fréquence f = n / t',m||n===0?'?':nf(f,0)+' Hz'],['Valeur maximale',m?'?':fr(um,1)+' V'],['Tension efficace',m?'?':fr(ue,2)+' V']],st:n===0?['Moins d’une période affichée : augmentez le balayage SM.','warn']:out?['La courbe sort de l’écran : augmentez S (V/div).','warn']:m?['Lisez n et t puis calculez f, Umax et Ue.','info']:['f = '+n+' / '+fr(tt,3)+' = '+nf(f,0)+' Hz ; Ue = '+fr(um,1)+' / 1,41 ≈ '+fr(ue,2)+' V.','ok']}}});
@@ -1935,7 +1935,8 @@ function xVerify(){var a=curA(),f=$('fiche'),fb=f.querySelector('.xfb'),ok=false
  fb.textContent=ok?'✓ Bravo, c’est juste !':'✗ Pas tout à fait : regarde la correction.';fb.className='xfb '+(ok?'ok':'ko');xStep('all')}
 function reset(){S={};t=0;if(A.init)A.init(S,V);last=0;draw()}
 function frame(ts){if(!A){raf=null;return}var dt=last?Math.min(50,ts-last):16;last=ts;if(!pause){var d=dt*speed;t+=d;if(A.step)A.step(S,V,d/1000)}if(ts-lastD>33){draw();lastD=ts}raf=requestAnimationFrame(frame)}
-function draw(){if(!A)return;var o=A.draw(S,V,t);$('sim').innerHTML=habille(o.svg);
+function fitTxt(){var sm=$('sim'),vb=sm.viewBox&&sm.viewBox.baseVal;if(!vb||!vb.width)return;var W=vb.width,M=6,av=W-2*M;sm.querySelectorAll('text').forEach(function(t){if(t.closest('defs,symbol,marker,pattern,g[transform]'))return;var b;try{b=t.getBBox()}catch(e){return}if(!b.width||(b.x>=M&&b.x+b.width<=W-M))return;var an=t.getAttribute('text-anchor')||'start';if(an==='start'&&b.x>=M&&b.x+b.width>W-M){var rt=(W-M-b.x)/b.width;if(rt>=.7){t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)||12)*rt*.99+'px';return}}if(b.width>av){var fs=parseFloat(getComputedStyle(t).fontSize)||12;t.style.fontSize=(fs*av/b.width*.97)+'px';b=t.getBBox()}var dx=b.x<M?M-b.x:(b.x+b.width>W-M?W-M-(b.x+b.width):0);if(dx)t.setAttribute('transform',(t.getAttribute('transform')||'')+' translate('+dx+',0)')})}
+function draw(){if(!A)return;var o=A.draw(S,V,t);$('sim').innerHTML=habille(o.svg);fitTxt();
  $('pmt').parentNode.style.display=((o.m&&o.m.length)||o.st)?'':'none';
  $('pmt').innerHTML=(o.m||[]).map(function(x){return '<div class="m"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>'}).join('');
  var s=o.st,el=$('pst');if(s){var K={ok:['var(--bg2)','var(--tg)'],warn:['var(--bw)','var(--tw)'],bad:['var(--bd)','var(--td)'],info:['var(--bn)','var(--ts)']}[s[1]||'info'];el.textContent=s[0];el.style.background=K[0];el.style.color=K[1];el.style.display=''}else el.style.display='none'}
