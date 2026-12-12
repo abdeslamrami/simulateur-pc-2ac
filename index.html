@@ -1864,10 +1864,106 @@ exoSet(11,'defi',[
 {t:'Chute de la balle',q:'Une personne tient une balle dans la main, en trois positions différentes sur la Terre (en haut, à droite, à gauche du globe). Si elle lâche la balle, dans quelle direction tombe-t-elle ?',choix:['Toujours vers le bas de la page','Vers le centre de la Terre, dans chacune des trois positions','Vers le nord','Tout droit, loin de la Terre'],ok:1,steps:['La force de gravitation (le poids) est dirigée vers le centre de la Terre.','Sa ligne d’action est la verticale du lieu, qui passe par le centre de la Terre.','En chacune des positions, la balle tombe donc vers le centre de la Terre.'],rep:'La balle tombe vers le centre de la Terre dans chaque position.',src:'Livret, p. 77',fig:function(){var i,s=C(340,190,90,EAU,ENC,2.5),a=[-1.57,0,3.14],x,y;for(i=0;i<3;i++){x=340+90*Math.cos(a[i]);y=190+90*Math.sin(a[i]);s+=C(x+35*Math.cos(a[i]),y+35*Math.sin(a[i]),9,ROUGE,ENC,1.5)+d_arr(x+25*Math.cos(a[i]),y+25*Math.sin(a[i]),x+4*Math.cos(a[i]),y+4*Math.sin(a[i]),'var(--tp)',3)}return s}},
 {t:'Le sac d’Ibrahim',q:'Un sac neuf supporte au maximum 200 N. Ibrahim y met un pack de lait (6,0 kg), des fruits et légumes (2,5 kg) et des produits secs (11,5 kg). g = 9,8 N/kg. Le sac risque-t-il de se déchirer ?',choix:['Oui : P = 224 N > 200 N','Non : P = 196 N < 200 N','Non : P = 20 N < 200 N'],ok:1,steps:['Masse totale : 6,0 + 2,5 + 11,5 = 20 kg.','Poids : P = m × g = 20 × 9,8 = 196 N.','196 N < 200 N : le sac ne risque pas de se déchirer (il est presque à sa limite).'],rep:'P = 20 × 9,8 = 196 N < 200 N : le sac ne risque pas de se déchirer.',src:'Livret, p. 77',fig:FT(['Limite du sac : 200 N','m = 6,0 + 2,5 + 11,5 kg','g = 9,8 N/kg'])}]);
 
+/* ================= Prêt à réussir (TaRL) · Physique-Chimie 2AC ================= */
+(function(){
+function dom(n,l,t,o){chap(n,t,o);Object.assign(CH[CH.length-1],{lbl:l,lab:'Prêt à réussir'})}
+function opt(a,f){return a.map(function(x,i){return [String(i),f(x)]})}
+var ET={k:'e',l:'Étape (0 à 3)',min:0,max:3,val:0,step:1};
+function fr(v){return String(v).replace('.',',')}
+function tache(id,ch,n,page,title,desc,list,lab,draw){
+ act({id:id,ch:ch,page:page,title:'Tâche '+n+' · '+title,desc:desc,in:[{k:'x',l:'Situation',t:'sel',o:opt(list,lab),val:'0'},ET],mat:['Livret « Prêt à réussir »'],pre:'J’étudie l’exemple, je fais comme dans l’exemple, puis en binôme et seul.',
+ ex:['J’observe.','J’avance étape par étape.','Je vérifie ma réponse.'],bin:'Traitez en binôme la situation suivante de la liste.',seul:'Traitez seul la dernière situation de la liste.',rep:'La correction s’affiche à l’étape 3.',ret:[desc],
+ draw:function(S,V){return draw(list[+V.x]||list[0],+V.e)}})}
+function txt(y,s,f,z){return T(340,y,s,{s:z||17,b:1,f:f})}
+dom(101,'M','Masse et volume','Déterminer la masse d’un liquide et le volume d’un solide.');
+dom(102,'P','Modèle particulaire','Décrire les états physiques et expliquer la forme des solides et des liquides.');
+dom(103,'E','Électricité','Schématiser un circuit et brancher un multimètre.');
+CH.sort(function(a,b){return (b.n>100)-(a.n>100)});
+function P(d,c,w){return '<path d="'+d+'" fill="none" stroke="'+(c||'var(--tp)')+'" stroke-width="'+(w||2)+'"/>'}
+function O(x,y,r,f,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+(c||'var(--tp)')+'" stroke-width="2"/>'}
+/* masse d’un liquide */
+var ML=[['Liquide dans un bécher','bécher',62.8,122.8,'#37a8c8'],['Jus de mangue','verre à pied',120,223,'#f0932b'],['Eau','éprouvette',50,132,'#378ADD'],['Liquide','bouteille',256,805,'#8a8f2a'],['Lait','verre doseur',50,462,'#cfd6dc']];
+function m2(x){return fr(Math.round((x[3]-x[2])*10)/10)}
+function forme(d,f,st,w){return '<path d="'+d+'" fill="'+f+'" stroke="'+st+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>'}
+/* le liquide est tracé à l’intérieur du contour de chaque récipient */
+function recip(n,c,col){function V(d){return forme(d,'none','var(--tp)',2.5)}function Q(d){return col?forme(d,col,'none',0):''}
+ function X(a){return c+a}
+ if(n==='verre à pied')return Q('M'+X(-37)+' 88H'+X(37)+'C'+X(35)+' 112 '+X(20)+' 126 '+c+' 126C'+X(-20)+' 126 '+X(-35)+' 112 '+X(-37)+' 88Z')+V('M'+X(-34)+' 52C'+X(-44)+' 105 '+X(-28)+' 130 '+c+' 130C'+X(28)+' 130 '+X(44)+' 105 '+X(34)+' 52Z')+V('M'+c+' 130V172M'+X(-28)+' 178Q'+c+' 166 '+X(28)+' 178Z');
+ if(n==='éprouvette')return Q('M'+X(-13)+' 92H'+X(13)+'V170H'+X(-13)+'Z')+V('M'+X(-20)+' 50Q'+X(-15)+' 51 '+X(-15)+' 58V172H'+X(15)+'V52')+V('M'+X(-30)+' 178L'+X(-15)+' 170H'+X(15)+'L'+X(30)+' 178Z');
+ if(n==='bouteille')return Q('M'+X(-28)+' 108H'+X(28)+'V170Q'+X(28)+' 175 '+X(22)+' 175H'+X(-22)+'Q'+X(-28)+' 175 '+X(-28)+' 170Z')+V('M'+X(-10)+' 48V78C'+X(-10)+' 90 '+X(-31)+' 90 '+X(-31)+' 108V170Q'+X(-31)+' 178 '+X(-22)+' 178H'+X(22)+'Q'+X(31)+' 178 '+X(31)+' 170V108C'+X(31)+' 90 '+X(10)+' 90 '+X(10)+' 78V48Z');
+ var doseur=n==='verre doseur',w=doseur?42:40,b=doseur?33:40,haut=doseur?70:62;
+ return Q('M'+X(-(b+(w-b)*(178-105)/(178-haut))+3)+' 105H'+X(b+(w-b)*(178-105)/(178-haut)-3)+'L'+X(b-3)+' 170Q'+X(b-4)+' 175 '+X(b-9)+' 175H'+X(9-b)+'Q'+X(4-b)+' 175 '+X(3-b)+' 170Z')+V('M'+X(-w-8)+' '+(haut-4)+'Q'+X(-w)+' '+haut+' '+X(-w)+' '+(haut+8)+'L'+X(-b)+' 170Q'+X(-b)+' 178 '+X(8-b)+' 178H'+X(b-8)+'Q'+X(b)+' 178 '+X(b)+' 170L'+X(w)+' '+haut)+(doseur?V('M'+X(w-1)+' 92C'+X(w+28)+' 92 '+X(w+22)+' 140 '+X(b+2)+' 142')+[100,120,140,160].map(function(y){return L(c-6,y,c+12,y,'var(--tp)',1.5)}).join(''):'')}
+function balance(c,v){return R(c-62,179,124,6,'#b9bec6','#555',3,1.5)+forme('M'+(c-70)+' 186H'+(c+70)+'L'+(c+80)+' 230H'+(c-80)+'Z','#4a5160','#2b303a',2)+R(c-48,193,96,29,'#d5e8b5','#1f1e1d',5,1.5)+T(c,214,v,{s:18,b:1,f:'#1f1e1d'})}
+tache('r1t1',101,1,5,'Masse d’un liquide','Masse du liquide = masse du récipient plein − masse du récipient vide.',ML,function(x){return x[0]},function(x,e){var s=txt(35,x[0]+' · '+x[1]);
+ [190,490].forEach(function(c,i){s+=recip(x[1],c,i?x[4]:null)+balance(c,(i?e>=2:e>=1)?fr(x[2+i])+' g':'? g')+T(c,246,'Étape '+(i+1),{s:13,b:1})});
+ if(e>=1)s+=txt(268,'m1 = '+fr(x[2])+' g (récipient seul)');if(e>=2)s+=txt(296,'m2 = '+fr(x[3])+' g (avec le liquide)');if(e>=3)s+=txt(332,'m = m2 − m1 = '+fr(x[3])+' − '+fr(x[2])+' = '+m2(x)+' g','#639922',20);return {svg:s}});
+/* volume d’un solide par déplacement d’eau : [solide, récipient, unité, max, graduation, divisions, V1, V2] */
+var VS=[['Pierre','éprouvette','mL',100,20,5,60,80],['Taille-crayon','éprouvette','mL',50,10,5,30,38],['Morceau de fer','bécher','cm³',50,10,5,24,34],['Œuf','verre','mL',250,50,5,150,210],['Coquillage','bécher','mL',100,20,5,52,68]];
+function vase(c,x,v,solide){var w=x[1]==='éprouvette'?40:x[1]==='bécher'?65:75,b=x[1]==='verre'?32:w,Y=function(a){return 240-a*180/x[3]},hw=function(y){return b+(w-b)*(240-y)/190},y=Y(v),s,a,d=x[4]/x[5];
+ s=P('M'+(c-hw(y))+' '+y+'H'+(c+hw(y))+'L'+(c+b)+' 240H'+(c-b)+'Z','#378ADD',1).replace('fill="none"','fill="rgba(55,138,221,.45)"')+P('M'+(c-hw(50))+' 50L'+(c-b)+' 240H'+(c+b)+'L'+(c+hw(50))+' 50');
+ if(solide)s+=R(c-24,212,30,26,'#6b6b6b','#222',10,2);
+ for(a=0;a*d<=x[3];a++){var big=a%x[5]===0;s+=L(big?c+2:c+10,Y(a*d),c+20,Y(a*d),'var(--tp)',big?2:1);if(big&&a)s+=T(c+23,Y(a*d)+4,String(a*d),{a:'start',s:11})}
+ return s+T(c,42,x[2],{s:13,b:1})}
+tache('r1t2',101,2,8,'Volume d’un solide','Volume du solide = volume de l’eau avec le solide − volume de l’eau seule.',VS,function(x){return x[0]},function(x,e){var s=txt(22,x[0]+' · '+x[1])+vase(190,x,x[6])+vase(490,x,x[7],true);
+ if(e>=1)s+=txt(272,'V1 = '+x[6]+' '+x[2]+' (eau seule)');if(e>=2)s+=txt(298,'V2 = '+x[7]+' '+x[2]+' (eau + solide)');if(e>=3)s+=txt(334,'V = V2 − V1 = '+x[7]+' − '+x[6]+' = '+(x[7]-x[6])+' '+x[2],'#639922',20);return {svg:s}});
+/* modèle particulaire */
+function grains(cx,by,k,col){var s='',i;for(i=0;i<(k==='g'?6:16);i++){var x,y;if(k==='s'){x=cx-33+(i%4)*22;y=by-11-Math.floor(i/4)*22}else if(k==='l'){x=cx-48+(i%5)*23+(Math.floor(i/5)%2)*9;y=by-11-Math.floor(i/5)*21-(i*7%5)}else{x=cx+[-45,30,-5,48,-35,12][i];y=by-[20,35,75,110,125,150][i]}s+=O(x,y,11,col)}return s}
+var NOM={s:['ordonnées','fortement liées','Elles ne glissent pas : forme propre.'],l:['désordonnées','peu liées','Elles glissent entre elles : forme du récipient.'],g:['désordonnées et dispersées','non liées','Elles occupent tout l’espace offert.']};
+function etats(deux){return function(x,e){var k=x[1],n=NOM[k],s=txt(30,x[0]);
+ (deux?[190,490]:[340]).forEach(function(c,i){var w=i?62:80;s+=P('M'+(c-w)+' 55V225H'+(c+w)+'V55')+grains(c,222,k,x[2])});
+ if(e>=1)s+=txt(260,'Particules '+n[0]);if(e>=2)s+=txt(290,'Particules '+n[1]);if(e>=3)s+=txt(328,n[2],'#639922');return {svg:s}}}
+tache('r2t1',102,1,16,'Modèle particulaire et états','Solide : ordonnées, fortement liées. Liquide : désordonnées, peu liées. Gaz : dispersées, non liées.',[['État solide','s','#8a9bc4'],['État liquide','l','#8a9bc4'],['État gazeux','g','#8a9bc4'],['Cube en cuivre','s','#e8a54b'],['Hélium dans un ballon','g','#3aa86b']],function(x){return x[0]},etats(false));
+tache('r2t2',102,2,18,'Modèle particulaire et forme','Un solide garde sa forme ; un liquide prend la forme du récipient.',[['Glaçon','s','#6cc3ee'],['Morceau de sucre','s','#e3c05a'],['Morceau de fer','s','#8a9bc4'],['Eau liquide','l','#6cc3ee'],['Huile d’olive','l','#8fae3d'],['Jus d’orange','l','#f0a83b']],function(x){return x[0]},etats(true));
+/* circuits : pile à gauche, puis des branches ; L lampe, M moteur, K interrupteur ouvert, D DEL */
+var NM={L:'lampe',M:'moteur',K:'interrupteur',D:'DEL'};
+function dip(x,y,t,c,nom){var s;
+ if(t==='K')s=R(x-20,y-20,40,40,'var(--bg)','none',0,0)+L(x-20,y,x-13,y,'var(--tp)',2.5)+L(x+13,y,x+20,y,'var(--tp)',2.5)+O(x-13,y,3.5,'var(--tp)')+O(x+13,y,3.5,'var(--tp)')+L(x-13,y,x+9,y-17,'var(--tp)',3);
+ else{s=O(x,y,19,'var(--bg)',c);if(t==='L')s+=L(x-13,y-13,x+13,y+13,'var(--tp)',2.5)+L(x-13,y+13,x+13,y-13,'var(--tp)',2.5);else s+=T(x,y+6,t==='D'?'DEL':t,{s:t==='D'?12:18,b:1,f:c})}
+ return s+(nom?T(x-30,y-22,nom,{s:14,b:1}):'')}
+/* K horizontal sur les fils horizontaux, tourné sur les fils verticaux */
+function dipV(x,y,t,nom){return t==='K'?'<g transform="rotate(90 '+x+' '+y+')">'+dip(x,y,t)+'</g>'+T(x-26,y+5,'K',{s:14,b:1}):dip(x,y,t,null,nom)}
+function pile(x,y){return R(x-24,y-8,48,16,'var(--bg)','none',0,0)+L(x-22,y-8,x+22,y-8,'var(--tp)',2.5)+L(x-11,y+8,x+11,y+8,'var(--tp)',7)+T(x+34,y-10,'+',{s:20,b:1})+T(x+34,y+22,'−',{s:20,b:1})}
+var TOP=75,BAS=285,MIL=180;
+function positions(br){var n=br[0].length,G=100,D=580;
+ if(br.length>1){var X=br.length===2?[360,D]:[280,430,D];return br.map(function(b,j){return b.map(function(t,i){return [X[j],TOP+(BAS-TOP)*(i+1)/(b.length+1),1]})})}
+ var p={1:[[D,MIL,1]],2:[[340,TOP,0],[D,MIL,1]],3:[[340,TOP,0],[D,MIL,1],[340,BAS,0]],4:[[250,TOP,0],[440,TOP,0],[D,MIL,1],[340,BAS,0]]};return [p[n]]}
+function circuit(br,vide,A,V){var pos=positions(br),s='',G=100,D=580,RED='#d9363e',k=0,nl=0;br.forEach(function(b){b.forEach(function(t){if(t==='L')nl++})});
+ s+=P('M'+G+' '+TOP+'H'+D+'V'+BAS+'H'+G+'Z',null,2.5);
+ if(br.length>1)pos.forEach(function(c,j){if(j<br.length-1){var x=c[0][0];s+=P('M'+x+' '+TOP+'V'+BAS,null,2.5)+O(x,TOP,4,'var(--tp)')+O(x,BAS,4,'var(--tp)')}});
+ if(!vide){br.forEach(function(b,j){b.forEach(function(t,i){var q=pos[j][i],nom=t==='L'&&nl>1?'L'+(++k):t==='K'?'K':'';s+=q[2]?dipV(q[0],q[1],t,nom):dip(q[0],q[1],t,null,t==='K'?'':nom)+(t==='K'?T(q[0],q[1]-26,'K',{s:14,b:1}):'')})});s+=pile(G,MIL)}
+ if(A){var a=A[0]<0?[(G+(br.length>1?pos[0][0][0]:250))/2-10,TOP]:[pos[A[0]][0][0],TOP+42];s+=dip(a[0],a[1],'A',RED)}
+ if(V){var q=V[0]<0?[G,MIL]:pos[V[0]][V[1]],o=V[0]<0?-62:br.length===1?-70:60;s+=P('M'+q[0]+' '+(q[1]-36)+'h'+o+'v72h'+(-o),RED,2.5)+O(q[0],q[1]-36,4,RED,RED)+O(q[0],q[1]+36,4,RED,RED)+dip(q[0]+o,q[1],'V',RED)}
+ return s}
+var SC=[['Exemple : pile, lampe, interrupteur',[['K','L']]],['Lampe, moteur, interrupteur',[['L','M','K']]],['Trois lampes en série',[['L','L','L']]],['Moteur, DEL, lampe, interrupteur',[['M','D','L','K']]],['Deux lampes en dérivation',[['L'],['L']]]];
+tache('r3t1',103,1,27,'Schématiser un circuit','J’identifie les dipôles, leurs symboles, je trace la boucle puis je place les symboles.',SC,function(x){return x[0]},function(x,e){var br=x[1],all=[].concat.apply([],br),s=txt(30,x[0]);
+ if(e===0)s+=txt(160,'Quels dipôles ? Observer le montage du livret.');
+ if(e===1){s+=txt(80,'Dipôles : pile, '+all.map(function(t){return NM[t]}).join(', '));s+=pile(120,180);all.forEach(function(t,i){s+=dip(220+i*90,180,t)+T(220+i*90,230,NM[t],{s:12})});s+=T(120,230,'pile',{s:12})}
+ if(e>=2)s+=circuit(br,e<3);if(e>=3)s+=txt(325,'Schéma normalisé du circuit','#639922');return {svg:s}});
+/* multimètre : A=[branche ou -1 pour le courant principal] ; V=[branche,rang] ou [-1] pour la pile */
+var MM=[['Exemple : moteur (A et V)',[['M']],[-1],[0,0]],['I dans L1, U aux bornes de L2',[['L'],['L']],[0],[1,0]],['I dans L1, U aux bornes du moteur',[['L'],['L'],['M']],[0],[2,0]],['I délivrée, U de la pile',[['L'],['L']],[-1],[-1]],['I2 dans la lampe, U aux bornes de la lampe',[['L'],['M']],[0],[0,0]]];
+tache('r3t2',103,2,29,'Brancher un multimètre','Ampèremètre en série ; voltmètre en dérivation ; borne COM du côté de la borne − de la pile.',MM,function(x){return x[0]},function(x,e){var s=txt(30,x[0])+circuit(x[1],false,e>=1?x[2]:null,e>=2?x[3]:null);
+ var m=['Observer le circuit.','Ampèremètre en série (bornes A et COM).','Voltmètre en dérivation (bornes V et COM).','COM du côté de la borne − de la pile.'][e];return {svg:s+txt(325,m,e>=3?'#639922':'var(--ta)')}});
+/* consolidation, tests, défis */
+function q(t,a,rep,st){return {t:t,q:a,steps:st||[rep],rep:rep}}
+function dm(t,nom,a,b){var r=fr(Math.round((b-a)*10)/10);return q(t,nom+' : récipient seul '+fr(a)+' g, puis plein '+fr(b)+' g. Masse du liquide ?',r+' g',['m = '+fr(b)+' − '+fr(a)+' = '+r+' g.'])}
+function dv(t,nom,a,b,u){return q(t,nom+' : eau seule '+a+' '+u+', puis avec le solide '+b+' '+u+'. Volume du solide ?',(b-a)+' '+u,['V = '+b+' − '+a+' = '+(b-a)+' '+u+'.'])}
+exoSet(101,'cons',[q('Consolidation','Sirop dans une éprouvette : 100 g vide, 185 g avec le sirop ; niveau 82 mL. Masse et volume du sirop ?','85 g ; 82 mL'),dv('Consolidation','Caillou',46,66,'cm³'),q('Consolidation','Éprouvette : 90 g vide, 130 g avec le liquide (34 cm³), puis niveau 50 cm³ avec le solide. Masse du liquide et volume du solide ?','40 g ; 16 cm³'),q('Consolidation','Éprouvette : 80 g vide, 296 g avec l’huile (240 mL), puis 576 g et 360 mL avec le solide. Masse et volume de l’huile et du solide ?','huile : 216 g, 240 mL ; solide : 280 g, 120 mL'),dm('Test','Bécher',122.5,142.5),dv('Test','Vis',150,180,'mL')]);
+exoSet(101,'defi',[q('Défi 1','Balance tarée avec l’éprouvette vide (0 g), puis 1,36 kg avec le mercure. Masse du mercure ?','1,36 kg = 1360 g'),q('Défi 2','Liquide : 22 cm³ ; avec l’écrou : 36 cm³ ; avec l’écrou et le bijou : 44 cm³. Volumes de l’écrou et du bijou ?','écrou 14 cm³ ; bijou 8 cm³'),q('Défi 3','Éprouvette 50 g ; + huile 140 g (100 mL) ; + glaçons 213,6 g (180 mL) ; après fusion 213,6 g (170 mL). Masses et volumes ?','huile 90 g, 100 mL ; glaçons 73,6 g, 80 mL ; eau 73,6 g, 70 mL')]);
+var SOL='ordonnées et fortement liées : le solide garde sa forme propre',LIQ='désordonnées, peu liées et glissent entre elles : le liquide prend la forme du récipient';
+exoSet(102,'cons',[q('Consolidation','Lait : quelles caractéristiques ont ses particules ?',LIQ),q('Consolidation','Air dans un ballon : quelles caractéristiques ?','désordonnées, dispersées, non liées'),q('Consolidation','Pourquoi un morceau de glace garde-t-il sa forme ?',SOL),q('Consolidation','Cube de cuivre et eau liquide : expliquer la différence de forme.','Cuivre : '+SOL+'. Eau : '+LIQ+'.'),q('Consolidation','Beurre et huile d’olive : expliquer la différence de forme.','Beurre : '+SOL+'. Huile : '+LIQ+'.'),q('Test','Associer : solide, liquide, gaz à leurs caractéristiques.','solide : ordonnées, fortement liées ; liquide : désordonnées, peu liées ; gaz : dispersées, non liées')]);
+exoSet(102,'defi',[q('Défi 1','Classer : craie, olive, huile d’olive, air, lait, vapeur d’eau.','solides : craie, olive ; liquides : huile, lait ; gaz : air, vapeur d’eau'),q('Défi 2','Vrai ou faux ? A : liquide, les particules ne glissent pas. B : solide, elles glissent. C : solide, ordonnées et fortement liées. D : gaz, ordonnées et peu liées. E : liquide, désordonnées et peu liées.','A faux ; B faux ; C vrai ; D faux ; E vrai'),q('Défi 3','Modèle A désordonné, modèle B ordonné : lequel explique la forme de la glace, et celle de l’eau liquide ?','glace : B ; eau liquide : A')]);
+var SER='Schéma : boucle rectangulaire avec les symboles dans l’ordre du montage.';
+exoSet(103,'cons',[q('Consolidation','Schématiser le ventilateur de poche : pile, moteur, interrupteur (livret p. 31).',SER),q('Consolidation','Schématiser les circuits A et B à deux lampes (livret p. 31).','Vérifier sur le montage si les lampes sont en série ou en dérivation, puis tracer.'),q('Consolidation','Schématiser le montage à trois multimètres (livret p. 31).','Deux lampes en série ; un voltmètre en dérivation sur L1, un sur L2, un sur le générateur.'),q('Consolidation','Pile, L1 et L2 en dérivation : mesurer l’intensité de la pile et les tensions de L1, L2, pile.','Ampèremètre en série avec la pile ; un voltmètre en dérivation sur chaque dipôle.'),q('Consolidation','Pile, lampe et moteur en dérivation : mesurer I2, I3 et U.','Un ampèremètre dans la branche de la lampe, un dans celle du moteur ; voltmètre aux bornes de la lampe.'),q('Test','Schématiser le montage du test (livret p. 33).',SER),q('Test','L1 en série avec (L2 en dérivation avec M) : mesurer I du moteur et U de L1.','Ampèremètre dans la branche du moteur ; voltmètre aux bornes de L1.')]);
+exoSet(103,'defi',[q('Défi 1','Quatre schémas (livret p. 34) : lampe éteinte, lampe reliée directement à la borne + de la pile. Lequel est correct ?','Schéma 3',['1 : pas de pile ; 2 : la lampe est reliée à la borne − ; 4 : interrupteur fermé, lampe allumée.']),q('Défi 2','Ampèremètre en série (1), voltmètre en série (2), voltmètre en dérivation (3), ampèremètre en dérivation (4) : lesquels sont corrects ?','Montages 1 et 3'),q('Défi 3','Compléter le schéma du livret avec voltmètres et ampèremètres.','Ampèremètres dans les emplacements en série, voltmètres dans les emplacements en dérivation.')]);
+quiz(101,[['Masse d’un liquide = …','m plein − m vide','m vide − m plein','m plein + m vide','On retire la masse du récipient.'],['Vide 50 g, plein 132 g : le liquide pèse…','82 g','182 g','132 g','132 − 50.'],['Eau 60 mL, avec la pierre 80 mL : V = …','20 mL','140 mL','80 mL','80 − 60.'],['1 mL = …','1 cm³','1 dm³','1 m³','Équivalence.']]);
+quiz(102,[['Dans un solide les particules sont…','ordonnées et liées','dispersées','libres de glisser','D’où la forme propre.'],['Dans un liquide elles…','glissent entre elles','sont immobiles et ordonnées','sont très dispersées','Forme du récipient.'],['Dans un gaz elles sont…','non liées','fortement liées','ordonnées','Elles sont dispersées.'],['Un modèle est…','une représentation simplifiée','la réalité même','une mesure','Définition du glossaire.']]);
+quiz(103,[['L’ampèremètre se branche…','en série','en dérivation','sans circuit','Le courant le traverse.'],['Le voltmètre se branche…','en dérivation','en série','à une seule borne','Aux bornes du dipôle.'],['La borne COM va du côté…','de la borne − de la pile','de la borne + de la pile','de la lampe seulement','Lecture positive.'],['Une lampe éteinte avec une pile : l’interrupteur est…','ouvert','fermé','en dérivation','Circuit ouvert.']]);
+})();
+
 (function(){
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-var GR=[['Période 1','Matière : structure et transformations','Les molécules et la structure de l’atome.',1,2],
+var GR=[['Prêt à réussir','Activités de début d’année','Remise à niveau : masse et volume, modèle particulaire, électricité.',101,103,'PR'],['Période 1','Matière : structure et transformations','Les molécules et la structure de l’atome.',1,2],
  ['Période 2','Matière : structure et transformations','La transformation chimique et la réaction acido-basique.',3,4],
  ['Période 3','Signaux et information','La réflexion et la dispersion de la lumière.',5,6],
  ['Période 4','Énergie et électromagnétisme','Aimants et électroaimants, induction électromagnétique, conversion d’énergie.',7,9],
@@ -1877,13 +1973,13 @@ function items(c){return ACT.filter(function(a){return a.ch===+c})}
 function xitems(c,s){return EXO.filter(function(a){return a.ch===+c&&a.set===s})}
 function allA(){return ACT.concat(EXO)}
 function byId(id){return allA().filter(function(a){return a.id===id})[0]}
-function CHn(c){return CH[+c-1]}
+function CHn(c){return CH.filter(function(x){return x.n===+c})[0]}
 function ats(){return CH.map(function(c){return String(c.n)})}
 function seq(){var r=[];CH.forEach(function(c){r=r.concat(items(c.n),xitems(c.n,'cons'),xitems(c.n,'defi'))});return r}
-function num(c){return +c}
-function lab(c){return 'Chapitre '+num(c)}
+function num(c){var h=CHn(c);return h&&h.lbl?h.lbl:+c}
+function lab(c){var h=CHn(c);return h&&h.lab?h.lab:'Chapitre '+num(c)}
 function perOf(n){for(var i=0;i<GR.length;i++)if(n>=GR[i][3]&&n<=GR[i][4])return i;return 0}
-function nav(){var pc=cur?perOf(+cur):-1;$('atnav').innerHTML=CH.map(function(c){var pi=perOf(c.n),g=GR[pi],h='';if(g[3]===c.n)h='<button type="button" class="grp p'+pi+(pi===pc?' on':'')+'" data-per="'+pi+'" title="'+g[0]+' : '+esc(g[2])+' (ouvrir le chapitre '+g[3]+')"><span class="pl-f">'+g[0]+'</span><span class="pl-s">P'+(pi+1)+'</span></button>';return h+'<button class="pp p'+pi+(String(c.n)===cur?' on':'')+'" data-at="'+c.n+'" title="'+lab(c.n)+' : '+esc(c.title)+'"'+(String(c.n)===cur?' aria-current="page"':'')+'>'+num(c.n)+'</button>'}).join('');var o=$('atnav').querySelector('button[data-at].on');if(o)try{o.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}}
+function nav(){var pc=cur?perOf(+cur):-1;$('atnav').innerHTML=CH.map(function(c){var pi=perOf(c.n),g=GR[pi],h='';if(g[3]===c.n)h='<button type="button" class="grp p'+pi+(pi===pc?' on':'')+'" data-per="'+pi+'" title="'+g[0]+' : '+esc(g[2])+' (ouvrir le chapitre '+g[3]+')"><span class="pl-f">'+g[0]+'</span><span class="pl-s">'+(g[5]||'P'+pi)+'</span></button>';return h+'<button class="pp p'+pi+(String(c.n)===cur?' on':'')+'" data-at="'+c.n+'" title="'+lab(c.n)+' : '+esc(c.title)+'"'+(String(c.n)===cur?' aria-current="page"':'')+'>'+num(c.n)+'</button>'}).join('');var o=$('atnav').querySelector('button[data-at].on');if(o)try{o.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}}
 function stop(){document.documentElement.classList.remove('insim');A=null;if(raf){cancelAnimationFrame(raf);raf=null}}
 function hash(h){try{history.replaceState(null,'','#'+h)}catch(e){}}
 function best(c){try{var v=localStorage.getItem('pc2ac-q2-'+c);return v?' · '+v+' %':''}catch(e){return ''}}
@@ -1975,10 +2071,11 @@ function qValidate(){var s=qState;if(!s||s.done)return;var miss=s.qs.filter(func
  s.done=true;var r=sc/s.qs.length;$('qres2').innerHTML='<p class="qscore">Score : '+sc+' / '+s.qs.length+' — '+(r===1?'Excellent !':r>=.8?'Très bien.':r>=.5?'À consolider : revoyez les simulations.':'Remédiation nécessaire : reprenez le chapitre.')+(r<1?' Les questions manquées sont gardées dans « Réviser mes erreurs ».':'')+'</p>';
  $('qval').style.display='none';$('qre').style.display='';try{if(s.mode==='rand'||s.mode==='all'){var k2='pc2ac-q2-'+s.c,p=Math.round(100*r);if(p>=+(localStorage.getItem(k2)||0))localStorage.setItem(k2,p)}}catch(e){}subnav()}
 /* ===== Navigation ===== */
-function mvUi(){var q=seq(),i=q.findIndex(function(x){return x.id===curId}),c=+cur;$('mvP0').disabled=!cur||i===0;$('mvA0').disabled=c<=1;$('mvP1').disabled=!!cur&&i===q.length-1;$('mvA1').disabled=c>=CH.length}
-function mvGo(k){window.scrollTo(0,0);if(!cur){if(k==='P1'||k==='A1')openAt(1);return}var c=+cur;
- if(k==='A0'){if(c>1)openAt(c-1);return}if(k==='A1'){if(c<CH.length)openAt(c+1);return}
- if(curId==='quiz-'+cur){if(k==='P0'){var it=items(cur);openAt(c,it[it.length-1].id)}else if(c<CH.length)openAt(c+1);return}
+function ci(){for(var i=0;i<CH.length;i++)if(CH[i].n===+cur)return i;return -1}
+function mvUi(){var q=seq(),i=q.findIndex(function(x){return x.id===curId}),k=cur?ci():-1;$('mvP0').disabled=!cur||i===0;$('mvA0').disabled=k<=0;$('mvP1').disabled=!!cur&&i===q.length-1;$('mvA1').disabled=k>=CH.length-1}
+function mvGo(k){window.scrollTo(0,0);if(!cur){if(k==='P1'||k==='A1')openAt(CH[0].n);return}var c=+cur,ix=ci();
+ if(k==='A0'){if(ix>0)openAt(CH[ix-1].n);return}if(k==='A1'){if(ix<CH.length-1)openAt(CH[ix+1].n);return}
+ if(curId==='quiz-'+cur){if(k==='P0'){var it=items(cur);openAt(c,it[it.length-1].id)}else if(ix<CH.length-1)openAt(CH[ix+1].n);return}
  var q=seq(),i=q.findIndex(function(x){return x.id===curId})+(k==='P0'?-1:1);if(q[i])openAt(q[i].ch,q[i].id)}
 function material(c){var r=[];items(c).forEach(function(a){a.mat.forEach(function(m){if(r.indexOf(m)<0)r.push(m)})});return r}
 function buildPrint(c){var keep=curId,box=$('printarea');
@@ -2185,5 +2282,15 @@ document.addEventListener('keydown',function(e){
   if(!l||l.textContent.indexOf('Étape')!==0||!el.offsetParent)continue;
   e.preventDefault();el.value=+el.value+d*(+el.step||1);el.dispatchEvent(new Event('input',{bubbles:true}));return}
 });
+</script>
+<style>/* plein écran : fond opaque et sans effets de flou (évite l’écran noir) */
+html:fullscreen,html:fullscreen body,html::backdrop{background:var(--bg)!important}
+html.tab,html.tab body{background:var(--bg);scroll-behavior:auto}
+html.tab *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
+<script>
+/* force le navigateur à redessiner après le passage en plein écran */
+document.addEventListener('fullscreenchange',function(){[60,400,1000].forEach(function(ms){setTimeout(function(){
+ var b=document.body;b.style.transform='translateZ(0)';void b.offsetHeight;
+ requestAnimationFrame(function(){b.style.transform='';window.dispatchEvent(new Event('resize'))})},ms)})});
 </script>
 </body></html>
