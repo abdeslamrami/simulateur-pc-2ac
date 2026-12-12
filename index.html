@@ -1899,11 +1899,21 @@ tache('r1t1',101,1,5,'Masse d’un liquide','Masse du liquide = masse du récipi
  if(e>=1)s+=txt(268,'m1 = '+fr(x[2])+' g (récipient seul)');if(e>=2)s+=txt(296,'m2 = '+fr(x[3])+' g (avec le liquide)');if(e>=3)s+=txt(332,'m = m2 − m1 = '+fr(x[3])+' − '+fr(x[2])+' = '+m2(x)+' g','#639922',20);return {svg:s}});
 /* volume d’un solide par déplacement d’eau : [solide, récipient, unité, max, graduation, divisions, V1, V2] */
 var VS=[['Pierre','éprouvette','mL',100,20,5,60,80],['Taille-crayon','éprouvette','mL',50,10,5,30,38],['Morceau de fer','bécher','cm³',50,10,5,24,34],['Œuf','verre','mL',250,50,5,150,210],['Coquillage','bécher','mL',100,20,5,52,68]];
+/* une forme propre à chaque solide, posée au fond du récipient (centre x) */
+function objet(nom,x){
+ function F(d,f,st,w){return '<path d="'+d+'" fill="'+f+'" stroke="'+(st||'#2b2b2b')+'" stroke-width="'+(w||2)+'" stroke-linejoin="round" stroke-linecap="round"/>'}
+ var g='<g transform="translate('+x+' 238)">',s;
+ if(nom==='Pierre')s=F('M-22 -6L-19 -22L-7 -31L9 -28L21 -17L18 -3L4 0H-14Z','#7d7a74')+F('M-19 -22L-5 -18L9 -28M-5 -18L-2 0M-5 -18L21 -17','none','#4f4c47',1.5)+F('M-16 -20L-7 -28L3 -26L-6 -21Z','#a5a19a','none');
+ else if(nom==='Taille-crayon')s=F('M-21 -2L-16 -34H16L21 -2Q0 4 -21 -2Z','#f2b929')+F('M-11 -29H11L13 -12H-13Z','#c9ced6')+F('M-9 -27L9 -16','none','#5a6069',2.5)+'<circle cx="3" cy="-25" r="3" fill="#6b717b" stroke="#2b2b2b"/><ellipse cx="0" cy="-5" rx="6" ry="4" fill="#3a2f12"/>';
+ else if(nom==='Morceau de fer')s=F('M-22 -2V-20L-12 -29H20V-11L10 -2Z','#8d949e')+F('M-22 -20H10V-2M10 -20L20 -29','none','#3f444c',1.5)+F('M-19 -17H-4','none','#dfe3e8',3)+F('M-12 -26H12','none','#c2c7ce',2);
+ else if(nom==='Œuf')s=F('M0 -44C11 -44 19 -28 19 -18C19 -5 11 0 0 0C-11 0 -19 -5 -19 -18C-19 -28 -11 -44 0 -44Z','#e7ad72','#8a5a2b')+F('M-10 -28Q-6 -37 0 -39','none','#fbe3c6',3);
+ else s=F('M-22 -16C-22 -32 -8 -40 6 -36C20 -32 24 -16 16 -6C8 4 -10 4 -18 -6Q-22 -10 -22 -16Z','#d9b98a','#6e4f2a')+F('M1 -17C5 -18 7 -13 3 -11C-3 -8 -8 -15 -5 -21C-1 -28 11 -27 13 -18C15 -7 4 -1 -6 -4C-14 -7 -18 -16 -14 -25','none','#6e4f2a',2)+F('M-14 -25L-20 -28M-3 -27L-4 -38M9 -25L16 -32M13 -15L22 -15M6 -5L10 3M-8 -4L-13 1','none','#8a683c',1.5);
+ return g+s+'</g>'}
 function vase(c,x,v,solide){var w=x[1]==='éprouvette'?40:x[1]==='bécher'?65:75,b=x[1]==='verre'?32:w,Y=function(a){return 240-a*180/x[3]},hw=function(y){return b+(w-b)*(240-y)/190},y=Y(v),s,a,d=x[4]/x[5];
  s=P('M'+(c-hw(y))+' '+y+'H'+(c+hw(y))+'L'+(c+b)+' 240H'+(c-b)+'Z','#378ADD',1).replace('fill="none"','fill="rgba(55,138,221,.45)"')+P('M'+(c-hw(50))+' 50L'+(c-b)+' 240H'+(c+b)+'L'+(c+hw(50))+' 50');
- if(solide)s+=R(c-24,212,30,26,'#6b6b6b','#222',10,2);
+ 
  for(a=0;a*d<=x[3];a++){var big=a%x[5]===0;s+=L(big?c+2:c+10,Y(a*d),c+20,Y(a*d),'var(--tp)',big?2:1);if(big&&a)s+=T(c+23,Y(a*d)+4,String(a*d),{a:'start',s:11})}
- return s+T(c,42,x[2],{s:13,b:1})}
+ return s+(solide?objet(x[0],c-14):'')+T(c,42,x[2],{s:13,b:1})}
 tache('r1t2',101,2,8,'Volume d’un solide','Volume du solide = volume de l’eau avec le solide − volume de l’eau seule.',VS,function(x){return x[0]},function(x,e){var s=txt(22,x[0]+' · '+x[1])+vase(190,x,x[6])+vase(490,x,x[7],true);
  if(e>=1)s+=txt(272,'V1 = '+x[6]+' '+x[2]+' (eau seule)');if(e>=2)s+=txt(298,'V2 = '+x[7]+' '+x[2]+' (eau + solide)');if(e>=3)s+=txt(334,'V = V2 − V1 = '+x[7]+' − '+x[6]+' = '+(x[7]-x[6])+' '+x[2],'#639922',20);return {svg:s}});
 /* modèle particulaire */
