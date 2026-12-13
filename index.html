@@ -83,7 +83,7 @@ main{max-width:1180px!important}
 #pserbox .cap{display:none}
 #pser{border:1px solid #3a3936;border-top:22px solid #2c2b29;position:relative;color:#C0DD97}
 .ser-head{font:11px ui-monospace,Menlo,Consolas,monospace;color:#9a9890;margin:0 0 -22px;position:relative;z-index:1;padding:4px 12px;height:22px;box-sizing:border-box}
-.p0{--pc:210}.p1{--pc:150}.p2{--pc:35}.p3{--pc:280}.p4{--pc:350}
+.p0{--pc:210}.p1{--pc:150}.p2{--pc:35}.p3{--pc:280}.p4{--pc:350}.p5{--pc:190}
 .atnav .grp{flex:none;min-width:0;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--tp);margin:0 4px 0 10px;padding:4px 9px;border:0;border-radius:999px;cursor:pointer;background:hsla(var(--pc),70%,50%,.18)}
 .atnav .grp:hover{background:hsla(var(--pc),70%,50%,.32)}
 .atnav .grp.on{background:hsl(var(--pc),60%,42%);color:#fff}
@@ -1917,10 +1917,18 @@ function vase(c,x,v,solide){var w=x[1]==='éprouvette'?40:x[1]==='bécher'?65:75
 tache('r1t2',101,2,8,'Volume d’un solide','Volume du solide = volume de l’eau avec le solide − volume de l’eau seule.',VS,function(x){return x[0]},function(x,e){var s=txt(22,x[0]+' · '+x[1])+vase(190,x,x[6])+vase(490,x,x[7],true);
  if(e>=1)s+=txt(272,'V1 = '+x[6]+' '+x[2]+' (eau seule)');if(e>=2)s+=txt(298,'V2 = '+x[7]+' '+x[2]+' (eau + solide)');if(e>=3)s+=txt(334,'V = V2 − V1 = '+x[7]+' − '+x[6]+' = '+(x[7]-x[6])+' '+x[2],'#639922',20);return {svg:s}});
 /* modèle particulaire */
-function grains(cx,by,k,col){var s='',i;for(i=0;i<(k==='g'?6:16);i++){var x,y;if(k==='s'){x=cx-33+(i%4)*22;y=by-11-Math.floor(i/4)*22}else if(k==='l'){x=cx-48+(i%5)*23+(Math.floor(i/5)%2)*9;y=by-11-Math.floor(i/5)*21-(i*7%5)}else{x=cx+[-45,30,-5,48,-35,12][i];y=by-[20,35,75,110,125,150][i]}s+=O(x,y,11,col)}return s}
+function grains(cx,by,k,col){var s='',i;for(i=0;i<(k==='g'?6:16);i++){var x,y;if(k==='s'){x=cx-33+(i%4)*22;y=by-11-Math.floor(i/4)*22}else if(k==='l'){x=cx-48+(i%5)*23+(Math.floor(i/5)%2)*9;y=by-11-Math.floor(i/5)*21-(i*7%5)}else{x=cx+[-45,30,-5,48,-35,12][i];y=by-[20,35,75,110,125,150][i]}s+=O(x,y,11,col,'#1d3557')+'<circle cx="'+x+'" cy="'+y+'" r="11" fill="url(#sph)"/>'}return s}
 var NOM={s:['ordonnées','fortement liées','Elles ne glissent pas : forme propre.'],l:['désordonnées','peu liées','Elles glissent entre elles : forme du récipient.'],g:['désordonnées et dispersées','non liées','Elles occupent tout l’espace offert.']};
+function F(d,f,st,w){return '<path d="'+d+'" fill="'+(f||'none')+'" stroke="'+(st||'var(--tp)')+'" stroke-width="'+(w===undefined?2.5:w)+'" stroke-linejoin="round" stroke-linecap="round"/>'}
+/* récipient réaliste : bécher, erlenmeyer, ballon gonflé ou cube */
+function contenant(nom,c,i,k){var v;
+ if(nom.indexOf('Hélium')===0)return F('M'+(c-12)+' 232C'+(c-110)+' 190 '+(c-100)+' 48 '+c+' 48C'+(c+100)+' 48 '+(c+110)+' 190 '+(c+12)+' 232Z','rgba(58,168,107,.18)','#2e7d52')+F('M'+(c-9)+' 243L'+c+' 231L'+(c+9)+' 243Z','#2e7d52','#2e7d52',1.5)+F('M'+(c-68)+' 120Q'+(c-62)+' 76 '+(c-26)+' 64','none','rgba(255,255,255,.9)',6);
+ if(nom.indexOf('Cube')===0)return F('M'+(c-70)+' 90L'+(c-40)+' 62H'+(c+100)+'L'+(c+70)+' 90Z','#e8b27a','#8a4f1f',2)+F('M'+(c+70)+' 90L'+(c+100)+' 62V197L'+(c+70)+' 225Z','#b9732f','#8a4f1f',2)+F('M'+(c-70)+' 90H'+(c+70)+'V225H'+(c-70)+'Z','rgba(216,140,70,.28)','#8a4f1f');
+ var erl=i===1||k==='g';
+ v=erl?'M'+(c-24)+' 55V100L'+(c-76)+' 212Q'+(c-80)+' 226 '+(c-64)+' 226H'+(c+64)+'Q'+(c+80)+' 226 '+(c+76)+' 212L'+(c+24)+' 100V55':'M'+(c-84)+' 58Q'+(c-74)+' 60 '+(c-74)+' 72V212Q'+(c-74)+' 226 '+(c-60)+' 226H'+(c+60)+'Q'+(c+74)+' 226 '+(c+74)+' 212V60';
+ return F(v,'rgba(160,200,235,.12)')+F('M'+(c-(erl?16:66))+' 70V'+(erl?96:200),'none','rgba(150,190,230,.8)',4)}
 function etats(deux){return function(x,e){var k=x[1],n=NOM[k],s=txt(30,x[0]);
- (deux?[190,490]:[340]).forEach(function(c,i){var w=i?62:80;s+=P('M'+(c-w)+' 55V225H'+(c+w)+'V55')+grains(c,222,k,x[2])});
+ (deux?[190,490]:[340]).forEach(function(c,i){s+=contenant(x[0],c,deux?i:0,k)+grains(c,222,k,x[2])});
  if(e>=1)s+=txt(260,'Particules '+n[0]);if(e>=2)s+=txt(290,'Particules '+n[1]);if(e>=3)s+=txt(328,n[2],'#639922');return {svg:s}}}
 tache('r2t1',102,1,16,'Modèle particulaire et états','Solide : ordonnées, fortement liées. Liquide : désordonnées, peu liées. Gaz : dispersées, non liées.',[['État solide','s','#8a9bc4'],['État liquide','l','#8a9bc4'],['État gazeux','g','#8a9bc4'],['Cube en cuivre','s','#e8a54b'],['Hélium dans un ballon','g','#3aa86b']],function(x){return x[0]},etats(false));
 tache('r2t2',102,2,18,'Modèle particulaire et forme','Un solide garde sa forme ; un liquide prend la forme du récipient.',[['Glaçon','s','#6cc3ee'],['Morceau de sucre','s','#e3c05a'],['Morceau de fer','s','#8a9bc4'],['Eau liquide','l','#6cc3ee'],['Huile d’olive','l','#8fae3d'],['Jus d’orange','l','#f0a83b']],function(x){return x[0]},etats(true));
@@ -2303,4 +2311,5 @@ document.addEventListener('fullscreenchange',function(){[60,400,1000].forEach(fu
  var b=document.body;b.style.transform='translateZ(0)';void b.offsetHeight;
  requestAnimationFrame(function(){b.style.transform='';window.dispatchEvent(new Event('resize'))})},ms)})});
 </script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="sph" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="#fff" stop-opacity=".45"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></radialGradient></defs></svg>
 </body></html>
