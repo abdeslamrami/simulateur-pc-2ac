@@ -877,12 +877,12 @@ draw:function(S,V,t){var K=B_SOL[V.x],p=K[1],pap=V.i==='pap',pv=pap?Math.round(p
  if(pap){s+=R(190,30,30,120,'#f1ead2',ENC,2,1.5)+R(190,92,30,58,col,null,2)+T(205,22,'papier pH',{c:'ts'})}
  else{s+=R(50,70,100,100,'url(#gPanel)',ENC,10,2)+R(62,84,76,34,'#cfe8c4',ENC,4,1.5)+T(100,108,fr(p,2),{s:18,b:1,f:'#1b2b17'})+T(100,148,'pH-mètre',{c:'ts'})+PA('M150 120H190V150',ENC,3)+R(184,148,12,40,'#9e9c94',ENC,3,1.5)}
  s+=T(210,200,K[0],{b:1});
- s+=T(300,60,'pH mesuré :',{a:'start',c:'ts'})+T(300,92,(pap?'≈ ':'')+fr(pv,pap?0:1),{a:'start',s:30,b:1,f:'var(--ta)'});
- s+=T(300,128,m?'':'• pH '+(pv<7?'inférieur':pv>7?'supérieur':'égal')+' à 7',{a:'start',s:15})+T(300,152,m?'':'• c’est une solution '+nat,{a:'start',s:15,b:1,f:'var(--ta)'});
+ s+=T(300,54,'pH mesuré :',{a:'start',c:'ts'})+T(300,100,(pap?'≈ ':'')+fr(pv,pap?0:1),{a:'start',s:30,b:1,f:'var(--ta)'});
+ s+=T(300,138,m?'':'• pH '+(pv<7?'inférieur':pv>7?'supérieur':'égal')+' à 7',{a:'start',s:15})+T(300,164,m?'':'• c’est une solution '+nat,{a:'start',s:15,b:1,f:'var(--ta)'});
  for(i=0;i<14;i++)s+=R(40+i*600/14,235,600/14+.5,26,b_phc(i+.5),null);
  s+=R(40,235,600,26,'none',ENC,0,1.5);
- for(i=0;i<=14;i++)s+=T(40+i*600/14,280,i,{c:'ts'});
- s+=T(40,308,'← solution de plus en plus acide',{a:'start',c:'ts'})+T(640,308,'solution de plus en plus basique →',{a:'end',c:'ts'})+T(340,328,'neutre',{c:'ts'})+L(340,262,340,270,ENC,2);
+ for(i=0;i<=14;i++)s+=T(40+i*600/14,288,i,{c:'ts'});
+ s+=T(40,308,'← solution de plus en plus acide',{a:'start',c:'ts'})+T(640,308,'solution de plus en plus basique →',{a:'end',c:'ts'})+T(340,328,'neutre',{c:'ts'})+L(340,262,340,267,ENC,2);
  if(V.all)for(key in B_SOL){k=B_SOL[key];s+=C(40+k[1]*600/14,248,4,'var(--bg)',ENC,1.5);if(mn===null||k[1]<B_SOL[mn][1])mn=key;if(mx===null||k[1]>B_SOL[mx][1])mx=key}
  s+=PA('M'+(xm-9)+' 212L'+(xm+9)+' 212L'+xm+' 232Z',ENC,1.5,'var(--ta)')+C(xm,248,6,col,ENC,2);
  var mm=[['Solution',K[0]],['pH mesuré',(pap?'≈ ':'')+fr(pv,pap?0:1)],['Comparé à 7',m?'?':pv<7?'inférieur à 7':pv>7?'supérieur à 7':'égal à 7'],['Nature',m?'?':nat]];
